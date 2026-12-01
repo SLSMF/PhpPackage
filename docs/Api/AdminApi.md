@@ -41,8 +41,8 @@ $apiInstance = new SLSMF\Client\Api\AdminApi(
     $config
 );
 $sensor_id = 308; // int | Sensor ID
-$start_date = '2026-11-17'; // string | From date, included in result, format 'YYYY-MM-DD'
-$stop_date = '2026-11-25'; // string | Until date, not included in result, format 'YYYY-MM-DD'
+$start_date = '2026-11-23'; // string | From date, included in result, format 'YYYY-MM-DD'
+$stop_date = '2026-12-01'; // string | Until date, not included in result, format 'YYYY-MM-DD'
 
 try {
     $result = $apiInstance->getResearchMetadata($sensor_id, $start_date, $stop_date);
@@ -57,8 +57,8 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **sensor_id** | **int**| Sensor ID | [default to 308] |
-| **start_date** | **string**| From date, included in result, format &#39;YYYY-MM-DD&#39; | [optional] [default to &#39;2026-11-17&#39;] |
-| **stop_date** | **string**| Until date, not included in result, format &#39;YYYY-MM-DD&#39; | [optional] [default to &#39;2026-11-25&#39;] |
+| **start_date** | **string**| From date, included in result, format &#39;YYYY-MM-DD&#39; | [optional] [default to &#39;2026-11-23&#39;] |
+| **stop_date** | **string**| Until date, not included in result, format &#39;YYYY-MM-DD&#39; | [optional] [default to &#39;2026-12-01&#39;] |
 
 ### Return type
 
@@ -140,7 +140,7 @@ try {
 ## `getStationSensorConstituents()`
 
 ```php
-getStationSensorConstituents($station_code, $sensor_type, $stop_date, $lateral_correction): string
+getStationSensorConstituents($station_code, $sensor_type, $stop_date, $lateral_correction): \SLSMF\Client\Model\TideModelJson
 ```
 
 **Experimental** Retrieve tide model data of sensor.
@@ -166,7 +166,7 @@ $apiInstance = new SLSMF\Client\Api\AdminApi(
 );
 $station_code = 'acaj'; // string | Station code used in query. See IOC codes in https://www.ioc-sealevelmonitoring.org/ssc/
 $sensor_type = 'rad'; // string | Sensor type
-$stop_date = '2026-11-25'; // string | Retrieve the latest tidal prediction model up to specified date
+$stop_date = '2026-12-01'; // string | Retrieve the latest tidal prediction model up to specified date
 $lateral_correction = true; // bool | Apply lateral correction to amplitude and phase
 
 try {
@@ -183,12 +183,12 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **station_code** | **string**| Station code used in query. See IOC codes in https://www.ioc-sealevelmonitoring.org/ssc/ | [default to &#39;acaj&#39;] |
 | **sensor_type** | **string**| Sensor type | [default to &#39;rad&#39;] |
-| **stop_date** | **string**| Retrieve the latest tidal prediction model up to specified date | [optional] [default to &#39;2026-11-25&#39;] |
+| **stop_date** | **string**| Retrieve the latest tidal prediction model up to specified date | [optional] [default to &#39;2026-12-01&#39;] |
 | **lateral_correction** | **bool**| Apply lateral correction to amplitude and phase | [optional] [default to true] |
 
 ### Return type
 
-**string**
+[**\SLSMF\Client\Model\TideModelJson**](../Model/TideModelJson.md)
 
 ### Authorization
 
@@ -197,7 +197,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `text/csv`, `application/json`
+- **Accept**: `application/json`, `text/csv`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -206,7 +206,7 @@ try {
 ## `getStationSensorPredictions()`
 
 ```php
-getStationSensorPredictions($station_code, $sensor_type, $time_interval, $start_date, $stop_date, $days_per_page, $page, $subtract_30d_average): string
+getStationSensorPredictions($station_code, $sensor_type, $time_interval, $start_date, $stop_date, $days_per_page, $page, $subtract_30d_average): \SLSMF\Client\Model\StationResearchDataPredictedJson
 ```
 
 **Experimental** Retrieve sea level predictions based on latest tide model of the sensor. Maximum 365 days in one request. By default next day is retrieved.
@@ -233,8 +233,8 @@ $apiInstance = new SLSMF\Client\Api\AdminApi(
 $station_code = 'acaj'; // string | Station code used in query. See IOC codes in https://www.ioc-sealevelmonitoring.org/ssc/
 $sensor_type = 'rad'; // string | Sensor type
 $time_interval = 60; // int | Time interval of predictions in seconds.
-$start_date = '2026-11-25'; // string | 'YYYY-MM-DDTHH:MM' or 'YYYY-MM-DDTHH:MM:SS' or 'YYYY-MM-DDTHH:MM:SSZ' or 'YYYY-MM-DD HH:MM:SS' or 'YYYY-MM-DD'
-$stop_date = '2026-11-26'; // string | until date, not included in result. 'YYYY-MM-DDTHH:MM' or 'YYYY-MM-DDTHH:MM:SS' or 'YYYY-MM-DDTHH:MM:SSZ' or 'YYYY-MM-DD HH:MM:SS' or 'YYYY-MM-DD'
+$start_date = '2026-12-01'; // string | 'YYYY-MM-DDTHH:MM' or 'YYYY-MM-DDTHH:MM:SS' or 'YYYY-MM-DDTHH:MM:SSZ' or 'YYYY-MM-DD HH:MM:SS' or 'YYYY-MM-DD'
+$stop_date = '2026-12-02'; // string | until date, not included in result. 'YYYY-MM-DDTHH:MM' or 'YYYY-MM-DDTHH:MM:SS' or 'YYYY-MM-DDTHH:MM:SSZ' or 'YYYY-MM-DD HH:MM:SS' or 'YYYY-MM-DD'
 $days_per_page = 365; // int | Number of days per page. Specifies number of calendar days that each page of results should cover, independent of how many data points actually exist for those days. The maximum span is 365 days.
 $page = 1; // int | Page number for paginated results. Selects the n‑th consecutive block of calendar days, where each block's length is set by days_per_page. For example page = 1 returns the first calendar‑day interval, page = 2 the next, and so on, independent of how many data points actually exist for those days.
 $subtract_30d_average = false; // bool | Subtract 30-day average
@@ -254,15 +254,15 @@ try {
 | **station_code** | **string**| Station code used in query. See IOC codes in https://www.ioc-sealevelmonitoring.org/ssc/ | [default to &#39;acaj&#39;] |
 | **sensor_type** | **string**| Sensor type | [default to &#39;rad&#39;] |
 | **time_interval** | **int**| Time interval of predictions in seconds. | [optional] [default to 60] |
-| **start_date** | **string**| &#39;YYYY-MM-DDTHH:MM&#39; or &#39;YYYY-MM-DDTHH:MM:SS&#39; or &#39;YYYY-MM-DDTHH:MM:SSZ&#39; or &#39;YYYY-MM-DD HH:MM:SS&#39; or &#39;YYYY-MM-DD&#39; | [optional] [default to &#39;2026-11-25&#39;] |
-| **stop_date** | **string**| until date, not included in result. &#39;YYYY-MM-DDTHH:MM&#39; or &#39;YYYY-MM-DDTHH:MM:SS&#39; or &#39;YYYY-MM-DDTHH:MM:SSZ&#39; or &#39;YYYY-MM-DD HH:MM:SS&#39; or &#39;YYYY-MM-DD&#39; | [optional] [default to &#39;2026-11-26&#39;] |
+| **start_date** | **string**| &#39;YYYY-MM-DDTHH:MM&#39; or &#39;YYYY-MM-DDTHH:MM:SS&#39; or &#39;YYYY-MM-DDTHH:MM:SSZ&#39; or &#39;YYYY-MM-DD HH:MM:SS&#39; or &#39;YYYY-MM-DD&#39; | [optional] [default to &#39;2026-12-01&#39;] |
+| **stop_date** | **string**| until date, not included in result. &#39;YYYY-MM-DDTHH:MM&#39; or &#39;YYYY-MM-DDTHH:MM:SS&#39; or &#39;YYYY-MM-DDTHH:MM:SSZ&#39; or &#39;YYYY-MM-DD HH:MM:SS&#39; or &#39;YYYY-MM-DD&#39; | [optional] [default to &#39;2026-12-02&#39;] |
 | **days_per_page** | **int**| Number of days per page. Specifies number of calendar days that each page of results should cover, independent of how many data points actually exist for those days. The maximum span is 365 days. | [optional] [default to 365] |
 | **page** | **int**| Page number for paginated results. Selects the n‑th consecutive block of calendar days, where each block&#39;s length is set by days_per_page. For example page &#x3D; 1 returns the first calendar‑day interval, page &#x3D; 2 the next, and so on, independent of how many data points actually exist for those days. | [optional] [default to 1] |
 | **subtract_30d_average** | **bool**| Subtract 30-day average | [optional] [default to false] |
 
 ### Return type
 
-**string**
+[**\SLSMF\Client\Model\StationResearchDataPredictedJson**](../Model/StationResearchDataPredictedJson.md)
 
 ### Authorization
 
@@ -271,7 +271,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `text/csv`, `application/json`
+- **Accept**: `application/json`, `text/csv`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -280,7 +280,7 @@ try {
 ## `getStationSensorResearchDataDetidedTD()`
 
 ```php
-getStationSensorResearchDataDetidedTD($station_code, $sensor_filter, $start_date, $stop_date, $days_per_page, $page, $include_sensors, $subtract_30d_average, $flag_qc, $filter_completeness, $filter_distinctness, $filter_shift, $filter_out_of_range, $filter_exceeded_neighbours, $filter_spikes_via_median, $filter_flat_line): string
+getStationSensorResearchDataDetidedTD($station_code, $sensor_filter, $start_date, $stop_date, $days_per_page, $page, $include_sensors, $subtract_30d_average, $flag_qc, $filter_completeness, $filter_distinctness, $filter_shift, $filter_out_of_range, $filter_exceeded_neighbours, $filter_spikes_via_median, $filter_flat_line): \SLSMF\Client\Model\StationResearchDataDetidedJson
 ```
 
 **Experimental** Retrieve detided data for a station with a maximum of 365 days in one request. By default 7 days are retrieved.
@@ -306,8 +306,8 @@ $apiInstance = new SLSMF\Client\Api\AdminApi(
 );
 $station_code = 'acaj'; // string | Station code used in query. See IOC codes in https://www.ioc-sealevelmonitoring.org/ssc/
 $sensor_filter = 'one-sensor'; // string | This option returns data from only one sensor type for the entire period. The selected sensor will be the one that was preferred on the most days during the requested period.
-$start_date = '2026-11-17'; // string | From date, included in result, format 'YYYY-MM-DD'
-$stop_date = '2026-11-25'; // string | Until date, not included in result, format 'YYYY-MM-DD'
+$start_date = '2026-11-23'; // string | From date, included in result, format 'YYYY-MM-DD'
+$stop_date = '2026-12-01'; // string | Until date, not included in result, format 'YYYY-MM-DD'
 $days_per_page = 365; // int | Number of days per page. Specifies number of calendar days that each page of results should cover, independent of how many data points actually exist for those days. The maximum span is 365 days.
 $page = 1; // int | Page number for paginated results. Selects the n‑th consecutive block of calendar days, where each block's length is set by days_per_page. For example page = 1 returns the first calendar‑day interval, page = 2 the next, and so on, independent of how many data points actually exist for those days.
 $include_sensors = array('include_sensors_example'); // string[] | sensors to include, default is all sensors
@@ -335,8 +335,8 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **station_code** | **string**| Station code used in query. See IOC codes in https://www.ioc-sealevelmonitoring.org/ssc/ | [default to &#39;acaj&#39;] |
 | **sensor_filter** | **string**| This option returns data from only one sensor type for the entire period. The selected sensor will be the one that was preferred on the most days during the requested period. | [default to &#39;one-sensor&#39;] |
-| **start_date** | **string**| From date, included in result, format &#39;YYYY-MM-DD&#39; | [optional] [default to &#39;2026-11-17&#39;] |
-| **stop_date** | **string**| Until date, not included in result, format &#39;YYYY-MM-DD&#39; | [optional] [default to &#39;2026-11-25&#39;] |
+| **start_date** | **string**| From date, included in result, format &#39;YYYY-MM-DD&#39; | [optional] [default to &#39;2026-11-23&#39;] |
+| **stop_date** | **string**| Until date, not included in result, format &#39;YYYY-MM-DD&#39; | [optional] [default to &#39;2026-12-01&#39;] |
 | **days_per_page** | **int**| Number of days per page. Specifies number of calendar days that each page of results should cover, independent of how many data points actually exist for those days. The maximum span is 365 days. | [optional] [default to 365] |
 | **page** | **int**| Page number for paginated results. Selects the n‑th consecutive block of calendar days, where each block&#39;s length is set by days_per_page. For example page &#x3D; 1 returns the first calendar‑day interval, page &#x3D; 2 the next, and so on, independent of how many data points actually exist for those days. | [optional] [default to 1] |
 | **include_sensors** | [**string[]**](../Model/string.md)| sensors to include, default is all sensors | [optional] |
@@ -352,7 +352,7 @@ try {
 
 ### Return type
 
-**string**
+[**\SLSMF\Client\Model\StationResearchDataDetidedJson**](../Model/StationResearchDataDetidedJson.md)
 
 ### Authorization
 
@@ -361,7 +361,7 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `text/csv`, `application/json`
+- **Accept**: `application/json`, `text/csv`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)

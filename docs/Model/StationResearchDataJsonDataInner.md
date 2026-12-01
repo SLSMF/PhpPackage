@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**observation** | [**\SLSMF\Client\Model\StationResearchDataJsonDataInnerObservation**](StationResearchDataJsonDataInnerObservation.md) |  |
+**observation** | **float** |  |
 **observation_time** | **string** |  |
 **sensor_type** | **string** | Type of sensor used |
 **missing** | **string** |  | [optional]

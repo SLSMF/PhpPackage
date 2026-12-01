@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**observation** | [**\SLSMF\Client\Model\StationResearchDataDetidedJsonDataInnerObservation**](StationResearchDataDetidedJsonDataInnerObservation.md) |  |
+**observation** | **float** |  |
 **prediction** | **float** |  | [optional]
-**residual** | [**\SLSMF\Client\Model\StationResearchDataDetidedJsonDataInnerResidual**](StationResearchDataDetidedJsonDataInnerResidual.md) |  | [optional]
+**residual** | **float** |  | [optional]
 **observation_time** | **string** |  |
 **sensor_type** | **string** | Type of sensor used |
 **missing** | **string** |  | [optional]

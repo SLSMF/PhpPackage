@@ -61,8 +61,8 @@ $apiInstance = new SLSMF\Client\Api\AdminApi(
     $config
 );
 $sensor_id = 308; // int | Sensor ID
-$start_date = '2026-11-17'; // string | From date, included in result, format 'YYYY-MM-DD'
-$stop_date = '2026-11-25'; // string | Until date, not included in result, format 'YYYY-MM-DD'
+$start_date = '2026-11-23'; // string | From date, included in result, format 'YYYY-MM-DD'
+$stop_date = '2026-12-01'; // string | Until date, not included in result, format 'YYYY-MM-DD'
 
 try {
     $result = $apiInstance->getResearchMetadata($sensor_id, $start_date, $stop_date);
@@ -133,11 +133,8 @@ Class | Method | HTTP request | Description
 - [StationPerformanceSensorsInner](docs/Model/StationPerformanceSensorsInner.md)
 - [StationResearchDataDetidedJson](docs/Model/StationResearchDataDetidedJson.md)
 - [StationResearchDataDetidedJsonDataInner](docs/Model/StationResearchDataDetidedJsonDataInner.md)
-- [StationResearchDataDetidedJsonDataInnerObservation](docs/Model/StationResearchDataDetidedJsonDataInnerObservation.md)
-- [StationResearchDataDetidedJsonDataInnerResidual](docs/Model/StationResearchDataDetidedJsonDataInnerResidual.md)
 - [StationResearchDataJson](docs/Model/StationResearchDataJson.md)
 - [StationResearchDataJsonDataInner](docs/Model/StationResearchDataJsonDataInner.md)
-- [StationResearchDataJsonDataInnerObservation](docs/Model/StationResearchDataJsonDataInnerObservation.md)
 - [StationResearchDataPredictedJson](docs/Model/StationResearchDataPredictedJson.md)
 - [StationResearchDataPredictedJsonDataInner](docs/Model/StationResearchDataPredictedJsonDataInner.md)
 - [StationResearchMetaData](docs/Model/StationResearchMetaData.md)

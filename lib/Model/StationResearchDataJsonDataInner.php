@@ -58,7 +58,7 @@ class StationResearchDataJsonDataInner implements ModelInterface, ArrayAccess, \
      * @var string[]
      */
     protected static $openAPITypes = [
-        'observation' => '\SLSMF\Client\Model\StationResearchDataJsonDataInnerObservation',
+        'observation' => 'float',
         'observation_time' => 'string',
         'sensor_type' => 'string',
         'missing' => 'string',
@@ -79,7 +79,7 @@ class StationResearchDataJsonDataInner implements ModelInterface, ArrayAccess, \
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
-        'observation' => null,
+        'observation' => 'float',
         'observation_time' => null,
         'sensor_type' => null,
         'missing' => null,
@@ -98,7 +98,7 @@ class StationResearchDataJsonDataInner implements ModelInterface, ArrayAccess, \
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'observation' => false,
+        'observation' => true,
         'observation_time' => false,
         'sensor_type' => false,
         'missing' => false,
@@ -345,8 +345,8 @@ class StationResearchDataJsonDataInner implements ModelInterface, ArrayAccess, \
     {
         $invalidProperties = [];
 
-        if ($this->container['observation'] === null) {
-            $invalidProperties[] = "'observation' can't be null";
+        if ($this->container['observation'] === null && !$this->isNullableSetToNull('observation')) {
+            $invalidProperties[] = "'observation' is required";
         }
         if ($this->container['observation_time'] === null) {
             $invalidProperties[] = "'observation_time' can't be null";
@@ -376,7 +376,7 @@ class StationResearchDataJsonDataInner implements ModelInterface, ArrayAccess, \
     /**
      * Gets observation
      *
-     * @return \SLSMF\Client\Model\StationResearchDataJsonDataInnerObservation
+     * @return float|null
      */
     public function getObservation()
     {
@@ -386,14 +386,21 @@ class StationResearchDataJsonDataInner implements ModelInterface, ArrayAccess, \
     /**
      * Sets observation
      *
-     * @param \SLSMF\Client\Model\StationResearchDataJsonDataInnerObservation $observation observation
+     * @param float|null $observation observation
      *
      * @return self
      */
     public function setObservation($observation)
     {
         if (is_null($observation)) {
-            throw new \InvalidArgumentException('non-nullable observation cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'observation');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('observation', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['observation'] = $observation;
 

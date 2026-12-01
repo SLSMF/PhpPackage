@@ -58,9 +58,9 @@ class StationResearchDataDetidedJsonDataInner implements ModelInterface, ArrayAc
      * @var string[]
      */
     protected static $openAPITypes = [
-        'observation' => '\SLSMF\Client\Model\StationResearchDataDetidedJsonDataInnerObservation',
+        'observation' => 'float',
         'prediction' => 'float',
-        'residual' => '\SLSMF\Client\Model\StationResearchDataDetidedJsonDataInnerResidual',
+        'residual' => 'float',
         'observation_time' => 'string',
         'sensor_type' => 'string',
         'missing' => 'string',
@@ -81,9 +81,9 @@ class StationResearchDataDetidedJsonDataInner implements ModelInterface, ArrayAc
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
-        'observation' => null,
+        'observation' => 'float',
         'prediction' => 'float',
-        'residual' => null,
+        'residual' => 'float',
         'observation_time' => null,
         'sensor_type' => null,
         'missing' => null,
@@ -102,7 +102,7 @@ class StationResearchDataDetidedJsonDataInner implements ModelInterface, ArrayAc
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'observation' => false,
+        'observation' => true,
         'prediction' => true,
         'residual' => true,
         'observation_time' => false,
@@ -359,8 +359,8 @@ class StationResearchDataDetidedJsonDataInner implements ModelInterface, ArrayAc
     {
         $invalidProperties = [];
 
-        if ($this->container['observation'] === null) {
-            $invalidProperties[] = "'observation' can't be null";
+        if ($this->container['observation'] === null && !$this->isNullableSetToNull('observation')) {
+            $invalidProperties[] = "'observation' is required";
         }
         if ($this->container['observation_time'] === null) {
             $invalidProperties[] = "'observation_time' can't be null";
@@ -386,7 +386,7 @@ class StationResearchDataDetidedJsonDataInner implements ModelInterface, ArrayAc
     /**
      * Gets observation
      *
-     * @return \SLSMF\Client\Model\StationResearchDataDetidedJsonDataInnerObservation
+     * @return float|null
      */
     public function getObservation()
     {
@@ -396,14 +396,21 @@ class StationResearchDataDetidedJsonDataInner implements ModelInterface, ArrayAc
     /**
      * Sets observation
      *
-     * @param \SLSMF\Client\Model\StationResearchDataDetidedJsonDataInnerObservation $observation observation
+     * @param float|null $observation observation
      *
      * @return self
      */
     public function setObservation($observation)
     {
         if (is_null($observation)) {
-            throw new \InvalidArgumentException('non-nullable observation cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'observation');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('observation', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['observation'] = $observation;
 
@@ -447,7 +454,7 @@ class StationResearchDataDetidedJsonDataInner implements ModelInterface, ArrayAc
     /**
      * Gets residual
      *
-     * @return \SLSMF\Client\Model\StationResearchDataDetidedJsonDataInnerResidual|null
+     * @return float|null
      */
     public function getResidual()
     {
@@ -457,7 +464,7 @@ class StationResearchDataDetidedJsonDataInner implements ModelInterface, ArrayAc
     /**
      * Sets residual
      *
-     * @param \SLSMF\Client\Model\StationResearchDataDetidedJsonDataInnerResidual|null $residual residual
+     * @param float|null $residual residual
      *
      * @return self
      */

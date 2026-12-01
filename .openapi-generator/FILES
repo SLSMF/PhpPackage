@@ -36,11 +36,8 @@ docs/Model/StationPerformance.md
 docs/Model/StationPerformanceSensorsInner.md
 docs/Model/StationResearchDataDetidedJson.md
 docs/Model/StationResearchDataDetidedJsonDataInner.md
-docs/Model/StationResearchDataDetidedJsonDataInnerObservation.md
-docs/Model/StationResearchDataDetidedJsonDataInnerResidual.md
 docs/Model/StationResearchDataJson.md
 docs/Model/StationResearchDataJsonDataInner.md
-docs/Model/StationResearchDataJsonDataInnerObservation.md
 docs/Model/StationResearchDataPredictedJson.md
 docs/Model/StationResearchDataPredictedJsonDataInner.md
 docs/Model/StationResearchMetaData.md
@@ -91,11 +88,8 @@ lib/Model/StationPerformance.php
 lib/Model/StationPerformanceSensorsInner.php
 lib/Model/StationResearchDataDetidedJson.php
 lib/Model/StationResearchDataDetidedJsonDataInner.php
-lib/Model/StationResearchDataDetidedJsonDataInnerObservation.php
-lib/Model/StationResearchDataDetidedJsonDataInnerResidual.php
 lib/Model/StationResearchDataJson.php
 lib/Model/StationResearchDataJsonDataInner.php
-lib/Model/StationResearchDataJsonDataInnerObservation.php
 lib/Model/StationResearchDataPredictedJson.php
 lib/Model/StationResearchDataPredictedJsonDataInner.php
 lib/Model/StationResearchMetaData.php
@@ -109,4 +103,3 @@ lib/Model/TideModelJson.php
 lib/Model/TideModelJsonDataInner.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
-test/Model/OperatorDetailsTest.php
