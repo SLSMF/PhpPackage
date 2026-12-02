@@ -61,8 +61,8 @@ $apiInstance = new SLSMF\Client\Api\AdminApi(
     $config
 );
 $sensor_id = 308; // int | Sensor ID
-$start_date = '2026-11-23'; // string | From date, included in result, format 'YYYY-MM-DD'
-$stop_date = '2026-12-01'; // string | Until date, not included in result, format 'YYYY-MM-DD'
+$start_date = '2026-11-24'; // string | From date, included in result, format 'YYYY-MM-DD'
+$stop_date = '2026-12-02'; // string | Until date, not included in result, format 'YYYY-MM-DD'
 
 try {
     $result = $apiInstance->getResearchMetadata($sensor_id, $start_date, $stop_date);
