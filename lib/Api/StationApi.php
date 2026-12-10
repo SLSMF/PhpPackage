@@ -99,6 +99,9 @@ class StationApi
         'getStationsShortlist' => [
             'application/json',
         ],
+        'postStationData' => [
+            'application/x-www-form-urlencoded',
+        ],
     ];
 
     /**
@@ -839,8 +842,8 @@ class StationApi
      * Retrieve data of a station with max 30 day limit or 150 000 records.
      *
      * @param  string $station_code Station code used in query. See IOC codes in https://www.ioc-sealevelmonitoring.org/ssc/ (required)
-     * @param  string|null $start_time default is date and time of request minus 12 hours. &#39;YYYY-MM-DDTHH:MM&#39; or &#39;YYYY-MM-DDTHH:MM:SS&#39; or &#39;YYYY-MM-DDTHH:MM:SSZ&#39; or &#39;YYYY-MM-DD HH:MM:SS&#39; or &#39;YYYY-MM-DD&#39; (optional, default to '2026-11-25T13:18')
-     * @param  string|null $stop_time default is date and time of request minus 12 hours. &#39;YYYY-MM-DDTHH:MM&#39; or &#39;YYYY-MM-DDTHH:MM:SS&#39; or &#39;YYYY-MM-DDTHH:MM:SSZ&#39; or &#39;YYYY-MM-DD HH:MM:SS&#39; or &#39;YYYY-MM-DD&#39; (optional, default to '2026-12-02T13:18')
+     * @param  string|null $start_time default is date and time of request minus 12 hours. &#39;YYYY-MM-DDTHH:MM&#39; or &#39;YYYY-MM-DDTHH:MM:SS&#39; or &#39;YYYY-MM-DDTHH:MM:SSZ&#39; or &#39;YYYY-MM-DD HH:MM:SS&#39; or &#39;YYYY-MM-DD&#39; (optional, default to '2026-12-03T08:12')
+     * @param  string|null $stop_time default is date and time of request minus 12 hours. &#39;YYYY-MM-DDTHH:MM&#39; or &#39;YYYY-MM-DDTHH:MM:SS&#39; or &#39;YYYY-MM-DDTHH:MM:SSZ&#39; or &#39;YYYY-MM-DD HH:MM:SS&#39; or &#39;YYYY-MM-DD&#39; (optional, default to '2026-12-10T08:12')
      * @param  string[]|null $include_sensors sensors to include, default is all sensors (optional)
      * @param  bool|null $no_filter Include all values when true; when false excludes value -999 (missing value), default &#x3D; false (optional, default to false)
      * @param  bool|null $show_all_sensors Show sensors that were set as hidden in the database, default&#x3D;false. (optional, default to false)
@@ -852,7 +855,7 @@ class StationApi
      * @throws \InvalidArgumentException
      * @return \SLSMF\Client\Model\StationDataInner[]
      */
-    public function getStationData($station_code, $start_time = '2026-11-25T13:18', $stop_time = '2026-12-02T13:18', $include_sensors = null, $no_filter = false, $show_all_sensors = false, $skip_gaps_until = '2026-04-16T15:46', $limit = 10, string $contentType = self::contentTypes['getStationData'][0])
+    public function getStationData($station_code, $start_time = '2026-12-03T08:12', $stop_time = '2026-12-10T08:12', $include_sensors = null, $no_filter = false, $show_all_sensors = false, $skip_gaps_until = '2026-04-16T15:46', $limit = 10, string $contentType = self::contentTypes['getStationData'][0])
     {
         list($response) = $this->getStationDataWithHttpInfo($station_code, $start_time, $stop_time, $include_sensors, $no_filter, $show_all_sensors, $skip_gaps_until, $limit, $contentType);
         return $response;
@@ -864,8 +867,8 @@ class StationApi
      * Retrieve data of a station with max 30 day limit or 150 000 records.
      *
      * @param  string $station_code Station code used in query. See IOC codes in https://www.ioc-sealevelmonitoring.org/ssc/ (required)
-     * @param  string|null $start_time default is date and time of request minus 12 hours. &#39;YYYY-MM-DDTHH:MM&#39; or &#39;YYYY-MM-DDTHH:MM:SS&#39; or &#39;YYYY-MM-DDTHH:MM:SSZ&#39; or &#39;YYYY-MM-DD HH:MM:SS&#39; or &#39;YYYY-MM-DD&#39; (optional, default to '2026-11-25T13:18')
-     * @param  string|null $stop_time default is date and time of request minus 12 hours. &#39;YYYY-MM-DDTHH:MM&#39; or &#39;YYYY-MM-DDTHH:MM:SS&#39; or &#39;YYYY-MM-DDTHH:MM:SSZ&#39; or &#39;YYYY-MM-DD HH:MM:SS&#39; or &#39;YYYY-MM-DD&#39; (optional, default to '2026-12-02T13:18')
+     * @param  string|null $start_time default is date and time of request minus 12 hours. &#39;YYYY-MM-DDTHH:MM&#39; or &#39;YYYY-MM-DDTHH:MM:SS&#39; or &#39;YYYY-MM-DDTHH:MM:SSZ&#39; or &#39;YYYY-MM-DD HH:MM:SS&#39; or &#39;YYYY-MM-DD&#39; (optional, default to '2026-12-03T08:12')
+     * @param  string|null $stop_time default is date and time of request minus 12 hours. &#39;YYYY-MM-DDTHH:MM&#39; or &#39;YYYY-MM-DDTHH:MM:SS&#39; or &#39;YYYY-MM-DDTHH:MM:SSZ&#39; or &#39;YYYY-MM-DD HH:MM:SS&#39; or &#39;YYYY-MM-DD&#39; (optional, default to '2026-12-10T08:12')
      * @param  string[]|null $include_sensors sensors to include, default is all sensors (optional)
      * @param  bool|null $no_filter Include all values when true; when false excludes value -999 (missing value), default &#x3D; false (optional, default to false)
      * @param  bool|null $show_all_sensors Show sensors that were set as hidden in the database, default&#x3D;false. (optional, default to false)
@@ -877,7 +880,7 @@ class StationApi
      * @throws \InvalidArgumentException
      * @return array of \SLSMF\Client\Model\StationDataInner[], HTTP status code, HTTP response headers (array of strings)
      */
-    public function getStationDataWithHttpInfo($station_code, $start_time = '2026-11-25T13:18', $stop_time = '2026-12-02T13:18', $include_sensors = null, $no_filter = false, $show_all_sensors = false, $skip_gaps_until = '2026-04-16T15:46', $limit = 10, string $contentType = self::contentTypes['getStationData'][0])
+    public function getStationDataWithHttpInfo($station_code, $start_time = '2026-12-03T08:12', $stop_time = '2026-12-10T08:12', $include_sensors = null, $no_filter = false, $show_all_sensors = false, $skip_gaps_until = '2026-04-16T15:46', $limit = 10, string $contentType = self::contentTypes['getStationData'][0])
     {
         $request = $this->getStationDataRequest($station_code, $start_time, $stop_time, $include_sensors, $no_filter, $show_all_sensors, $skip_gaps_until, $limit, $contentType);
 
@@ -957,8 +960,8 @@ class StationApi
      * Retrieve data of a station with max 30 day limit or 150 000 records.
      *
      * @param  string $station_code Station code used in query. See IOC codes in https://www.ioc-sealevelmonitoring.org/ssc/ (required)
-     * @param  string|null $start_time default is date and time of request minus 12 hours. &#39;YYYY-MM-DDTHH:MM&#39; or &#39;YYYY-MM-DDTHH:MM:SS&#39; or &#39;YYYY-MM-DDTHH:MM:SSZ&#39; or &#39;YYYY-MM-DD HH:MM:SS&#39; or &#39;YYYY-MM-DD&#39; (optional, default to '2026-11-25T13:18')
-     * @param  string|null $stop_time default is date and time of request minus 12 hours. &#39;YYYY-MM-DDTHH:MM&#39; or &#39;YYYY-MM-DDTHH:MM:SS&#39; or &#39;YYYY-MM-DDTHH:MM:SSZ&#39; or &#39;YYYY-MM-DD HH:MM:SS&#39; or &#39;YYYY-MM-DD&#39; (optional, default to '2026-12-02T13:18')
+     * @param  string|null $start_time default is date and time of request minus 12 hours. &#39;YYYY-MM-DDTHH:MM&#39; or &#39;YYYY-MM-DDTHH:MM:SS&#39; or &#39;YYYY-MM-DDTHH:MM:SSZ&#39; or &#39;YYYY-MM-DD HH:MM:SS&#39; or &#39;YYYY-MM-DD&#39; (optional, default to '2026-12-03T08:12')
+     * @param  string|null $stop_time default is date and time of request minus 12 hours. &#39;YYYY-MM-DDTHH:MM&#39; or &#39;YYYY-MM-DDTHH:MM:SS&#39; or &#39;YYYY-MM-DDTHH:MM:SSZ&#39; or &#39;YYYY-MM-DD HH:MM:SS&#39; or &#39;YYYY-MM-DD&#39; (optional, default to '2026-12-10T08:12')
      * @param  string[]|null $include_sensors sensors to include, default is all sensors (optional)
      * @param  bool|null $no_filter Include all values when true; when false excludes value -999 (missing value), default &#x3D; false (optional, default to false)
      * @param  bool|null $show_all_sensors Show sensors that were set as hidden in the database, default&#x3D;false. (optional, default to false)
@@ -969,7 +972,7 @@ class StationApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getStationDataAsync($station_code, $start_time = '2026-11-25T13:18', $stop_time = '2026-12-02T13:18', $include_sensors = null, $no_filter = false, $show_all_sensors = false, $skip_gaps_until = '2026-04-16T15:46', $limit = 10, string $contentType = self::contentTypes['getStationData'][0])
+    public function getStationDataAsync($station_code, $start_time = '2026-12-03T08:12', $stop_time = '2026-12-10T08:12', $include_sensors = null, $no_filter = false, $show_all_sensors = false, $skip_gaps_until = '2026-04-16T15:46', $limit = 10, string $contentType = self::contentTypes['getStationData'][0])
     {
         return $this->getStationDataAsyncWithHttpInfo($station_code, $start_time, $stop_time, $include_sensors, $no_filter, $show_all_sensors, $skip_gaps_until, $limit, $contentType)
             ->then(
@@ -985,8 +988,8 @@ class StationApi
      * Retrieve data of a station with max 30 day limit or 150 000 records.
      *
      * @param  string $station_code Station code used in query. See IOC codes in https://www.ioc-sealevelmonitoring.org/ssc/ (required)
-     * @param  string|null $start_time default is date and time of request minus 12 hours. &#39;YYYY-MM-DDTHH:MM&#39; or &#39;YYYY-MM-DDTHH:MM:SS&#39; or &#39;YYYY-MM-DDTHH:MM:SSZ&#39; or &#39;YYYY-MM-DD HH:MM:SS&#39; or &#39;YYYY-MM-DD&#39; (optional, default to '2026-11-25T13:18')
-     * @param  string|null $stop_time default is date and time of request minus 12 hours. &#39;YYYY-MM-DDTHH:MM&#39; or &#39;YYYY-MM-DDTHH:MM:SS&#39; or &#39;YYYY-MM-DDTHH:MM:SSZ&#39; or &#39;YYYY-MM-DD HH:MM:SS&#39; or &#39;YYYY-MM-DD&#39; (optional, default to '2026-12-02T13:18')
+     * @param  string|null $start_time default is date and time of request minus 12 hours. &#39;YYYY-MM-DDTHH:MM&#39; or &#39;YYYY-MM-DDTHH:MM:SS&#39; or &#39;YYYY-MM-DDTHH:MM:SSZ&#39; or &#39;YYYY-MM-DD HH:MM:SS&#39; or &#39;YYYY-MM-DD&#39; (optional, default to '2026-12-03T08:12')
+     * @param  string|null $stop_time default is date and time of request minus 12 hours. &#39;YYYY-MM-DDTHH:MM&#39; or &#39;YYYY-MM-DDTHH:MM:SS&#39; or &#39;YYYY-MM-DDTHH:MM:SSZ&#39; or &#39;YYYY-MM-DD HH:MM:SS&#39; or &#39;YYYY-MM-DD&#39; (optional, default to '2026-12-10T08:12')
      * @param  string[]|null $include_sensors sensors to include, default is all sensors (optional)
      * @param  bool|null $no_filter Include all values when true; when false excludes value -999 (missing value), default &#x3D; false (optional, default to false)
      * @param  bool|null $show_all_sensors Show sensors that were set as hidden in the database, default&#x3D;false. (optional, default to false)
@@ -997,7 +1000,7 @@ class StationApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getStationDataAsyncWithHttpInfo($station_code, $start_time = '2026-11-25T13:18', $stop_time = '2026-12-02T13:18', $include_sensors = null, $no_filter = false, $show_all_sensors = false, $skip_gaps_until = '2026-04-16T15:46', $limit = 10, string $contentType = self::contentTypes['getStationData'][0])
+    public function getStationDataAsyncWithHttpInfo($station_code, $start_time = '2026-12-03T08:12', $stop_time = '2026-12-10T08:12', $include_sensors = null, $no_filter = false, $show_all_sensors = false, $skip_gaps_until = '2026-04-16T15:46', $limit = 10, string $contentType = self::contentTypes['getStationData'][0])
     {
         $returnType = '\SLSMF\Client\Model\StationDataInner[]';
         $request = $this->getStationDataRequest($station_code, $start_time, $stop_time, $include_sensors, $no_filter, $show_all_sensors, $skip_gaps_until, $limit, $contentType);
@@ -1050,8 +1053,8 @@ class StationApi
      * Create request for operation 'getStationData'
      *
      * @param  string $station_code Station code used in query. See IOC codes in https://www.ioc-sealevelmonitoring.org/ssc/ (required)
-     * @param  string|null $start_time default is date and time of request minus 12 hours. &#39;YYYY-MM-DDTHH:MM&#39; or &#39;YYYY-MM-DDTHH:MM:SS&#39; or &#39;YYYY-MM-DDTHH:MM:SSZ&#39; or &#39;YYYY-MM-DD HH:MM:SS&#39; or &#39;YYYY-MM-DD&#39; (optional, default to '2026-11-25T13:18')
-     * @param  string|null $stop_time default is date and time of request minus 12 hours. &#39;YYYY-MM-DDTHH:MM&#39; or &#39;YYYY-MM-DDTHH:MM:SS&#39; or &#39;YYYY-MM-DDTHH:MM:SSZ&#39; or &#39;YYYY-MM-DD HH:MM:SS&#39; or &#39;YYYY-MM-DD&#39; (optional, default to '2026-12-02T13:18')
+     * @param  string|null $start_time default is date and time of request minus 12 hours. &#39;YYYY-MM-DDTHH:MM&#39; or &#39;YYYY-MM-DDTHH:MM:SS&#39; or &#39;YYYY-MM-DDTHH:MM:SSZ&#39; or &#39;YYYY-MM-DD HH:MM:SS&#39; or &#39;YYYY-MM-DD&#39; (optional, default to '2026-12-03T08:12')
+     * @param  string|null $stop_time default is date and time of request minus 12 hours. &#39;YYYY-MM-DDTHH:MM&#39; or &#39;YYYY-MM-DDTHH:MM:SS&#39; or &#39;YYYY-MM-DDTHH:MM:SSZ&#39; or &#39;YYYY-MM-DD HH:MM:SS&#39; or &#39;YYYY-MM-DD&#39; (optional, default to '2026-12-10T08:12')
      * @param  string[]|null $include_sensors sensors to include, default is all sensors (optional)
      * @param  bool|null $no_filter Include all values when true; when false excludes value -999 (missing value), default &#x3D; false (optional, default to false)
      * @param  bool|null $show_all_sensors Show sensors that were set as hidden in the database, default&#x3D;false. (optional, default to false)
@@ -1062,7 +1065,7 @@ class StationApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getStationDataRequest($station_code, $start_time = '2026-11-25T13:18', $stop_time = '2026-12-02T13:18', $include_sensors = null, $no_filter = false, $show_all_sensors = false, $skip_gaps_until = '2026-04-16T15:46', $limit = 10, string $contentType = self::contentTypes['getStationData'][0])
+    public function getStationDataRequest($station_code, $start_time = '2026-12-03T08:12', $stop_time = '2026-12-10T08:12', $include_sensors = null, $no_filter = false, $show_all_sensors = false, $skip_gaps_until = '2026-04-16T15:46', $limit = 10, string $contentType = self::contentTypes['getStationData'][0])
     {
 
         // verify the required parameter 'station_code' is set
@@ -2898,6 +2901,348 @@ class StationApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation postStationData
+     *
+     * Post data for a station.
+     *
+     * @param  string $filename Station ID followed by transmission timestamp (YYYYMMDDHHmmss); also used as the raw log file name (required)
+     * @param  string $datapack CRLF-delimited telemetry block: \\\&quot;ID:&amp;lt;DCP_ID&amp;gt; DT:&amp;lt;Y m d H i[s]&amp;gt;\\\&quot; header, then \\\&quot;:&amp;lt;CHANNEL&amp;gt; /&amp;lt;rate&amp;gt; &amp;lt;sample&amp;gt; ...\\\&quot; lines. Must match the station bound to the API key. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postStationData'] to see the possible values for this operation
+     *
+     * @throws \SLSMF\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return string|string|string|string
+     */
+    public function postStationData($filename, $datapack, string $contentType = self::contentTypes['postStationData'][0])
+    {
+        list($response) = $this->postStationDataWithHttpInfo($filename, $datapack, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation postStationDataWithHttpInfo
+     *
+     * Post data for a station.
+     *
+     * @param  string $filename Station ID followed by transmission timestamp (YYYYMMDDHHmmss); also used as the raw log file name (required)
+     * @param  string $datapack CRLF-delimited telemetry block: \\\&quot;ID:&amp;lt;DCP_ID&amp;gt; DT:&amp;lt;Y m d H i[s]&amp;gt;\\\&quot; header, then \\\&quot;:&amp;lt;CHANNEL&amp;gt; /&amp;lt;rate&amp;gt; &amp;lt;sample&amp;gt; ...\\\&quot; lines. Must match the station bound to the API key. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postStationData'] to see the possible values for this operation
+     *
+     * @throws \SLSMF\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of string|string|string|string, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function postStationDataWithHttpInfo($filename, $datapack, string $contentType = self::contentTypes['postStationData'][0])
+    {
+        $request = $this->postStationDataRequest($filename, $datapack, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                $eResponse = $this->getExceptionResponse($e);
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $eResponse ? $eResponse->getHeaders() : null,
+                    $eResponse ? (string) $eResponse->getBody() : null
+                );
+            } catch (NetworkExceptionInterface $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        'string',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        'string',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        'string',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        'string',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                'string',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'string',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'string',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'string',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'string',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation postStationDataAsync
+     *
+     * Post data for a station.
+     *
+     * @param  string $filename Station ID followed by transmission timestamp (YYYYMMDDHHmmss); also used as the raw log file name (required)
+     * @param  string $datapack CRLF-delimited telemetry block: \\\&quot;ID:&amp;lt;DCP_ID&amp;gt; DT:&amp;lt;Y m d H i[s]&amp;gt;\\\&quot; header, then \\\&quot;:&amp;lt;CHANNEL&amp;gt; /&amp;lt;rate&amp;gt; &amp;lt;sample&amp;gt; ...\\\&quot; lines. Must match the station bound to the API key. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postStationData'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function postStationDataAsync($filename, $datapack, string $contentType = self::contentTypes['postStationData'][0])
+    {
+        return $this->postStationDataAsyncWithHttpInfo($filename, $datapack, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation postStationDataAsyncWithHttpInfo
+     *
+     * Post data for a station.
+     *
+     * @param  string $filename Station ID followed by transmission timestamp (YYYYMMDDHHmmss); also used as the raw log file name (required)
+     * @param  string $datapack CRLF-delimited telemetry block: \\\&quot;ID:&amp;lt;DCP_ID&amp;gt; DT:&amp;lt;Y m d H i[s]&amp;gt;\\\&quot; header, then \\\&quot;:&amp;lt;CHANNEL&amp;gt; /&amp;lt;rate&amp;gt; &amp;lt;sample&amp;gt; ...\\\&quot; lines. Must match the station bound to the API key. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postStationData'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function postStationDataAsyncWithHttpInfo($filename, $datapack, string $contentType = self::contentTypes['postStationData'][0])
+    {
+        $returnType = 'string';
+        $request = $this->postStationDataRequest($filename, $datapack, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $this->getExceptionResponse($exception);
+                    if ($response === null) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'postStationData'
+     *
+     * @param  string $filename Station ID followed by transmission timestamp (YYYYMMDDHHmmss); also used as the raw log file name (required)
+     * @param  string $datapack CRLF-delimited telemetry block: \\\&quot;ID:&amp;lt;DCP_ID&amp;gt; DT:&amp;lt;Y m d H i[s]&amp;gt;\\\&quot; header, then \\\&quot;:&amp;lt;CHANNEL&amp;gt; /&amp;lt;rate&amp;gt; &amp;lt;sample&amp;gt; ...\\\&quot; lines. Must match the station bound to the API key. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postStationData'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function postStationDataRequest($filename, $datapack, string $contentType = self::contentTypes['postStationData'][0])
+    {
+
+        // verify the required parameter 'filename' is set
+        if ($filename === null || (is_array($filename) && count($filename) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $filename when calling postStationData'
+            );
+        }
+
+        // verify the required parameter 'datapack' is set
+        if ($datapack === null || (is_array($datapack) && count($datapack) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $datapack when calling postStationData'
+            );
+        }
+
+
+        $resourcePath = '/v3/stations/data';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+        // form params
+        $formDataProcessor = new FormDataProcessor();
+
+        $formData = $formDataProcessor->prepare([
+            'filename' => $filename,
+            'datapack' => $datapack,
+        ]);
+
+        $formParams = $formDataProcessor->flatten($formData);
+        $multipart = $formDataProcessor->has_file;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['text/plain', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('X-API-KEY');
+        if ($apiKey !== null) {
+            $headers['X-API-KEY'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody

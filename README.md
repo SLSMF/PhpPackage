@@ -61,8 +61,8 @@ $apiInstance = new SLSMF\Client\Api\AdminApi(
     $config
 );
 $sensor_id = 308; // int | Sensor ID
-$start_date = '2026-11-24'; // string | From date, included in result, format 'YYYY-MM-DD'
-$stop_date = '2026-12-02'; // string | Until date, not included in result, format 'YYYY-MM-DD'
+$start_date = '2026-12-02'; // string | From date, included in result, format 'YYYY-MM-DD'
+$stop_date = '2026-12-10'; // string | Until date, not included in result, format 'YYYY-MM-DD'
 
 try {
     $result = $apiInstance->getResearchMetadata($sensor_id, $start_date, $stop_date);
@@ -102,6 +102,7 @@ Class | Method | HTTP request | Description
 *StationApi* | [**getStationsMap**](docs/Api/StationApi.md#getstationsmap) | **GET** /v3/stations/map | Retrieve stations map.
 *StationApi* | [**getStationsPerformance**](docs/Api/StationApi.md#getstationsperformance) | **GET** /v3/stations/performance | Retrieve performance info of all stations.
 *StationApi* | [**getStationsShortlist**](docs/Api/StationApi.md#getstationsshortlist) | **GET** /v3/stations/shortlist | Retrieve limited metadata of all stations.
+*StationApi* | [**postStationData**](docs/Api/StationApi.md#poststationdata) | **POST** /v3/stations/data | Post data for a station.
 
 ## Models
 

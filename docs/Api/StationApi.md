@@ -14,6 +14,7 @@ All URIs are relative to http://devapi.ioc-sealevelmonitoring.org/beta, except i
 | [**getStationsMap()**](StationApi.md#getStationsMap) | **GET** /v3/stations/map | Retrieve stations map. |
 | [**getStationsPerformance()**](StationApi.md#getStationsPerformance) | **GET** /v3/stations/performance | Retrieve performance info of all stations. |
 | [**getStationsShortlist()**](StationApi.md#getStationsShortlist) | **GET** /v3/stations/shortlist | Retrieve limited metadata of all stations. |
+| [**postStationData()**](StationApi.md#postStationData) | **POST** /v3/stations/data | Post data for a station. |
 
 
 ## `getLatestStationMessage()`
@@ -176,8 +177,8 @@ $apiInstance = new SLSMF\Client\Api\StationApi(
     $config
 );
 $station_code = 'acaj'; // string | Station code used in query. See IOC codes in https://www.ioc-sealevelmonitoring.org/ssc/
-$start_time = '2026-11-25T13:18'; // string | default is date and time of request minus 12 hours. 'YYYY-MM-DDTHH:MM' or 'YYYY-MM-DDTHH:MM:SS' or 'YYYY-MM-DDTHH:MM:SSZ' or 'YYYY-MM-DD HH:MM:SS' or 'YYYY-MM-DD'
-$stop_time = '2026-12-02T13:18'; // string | default is date and time of request minus 12 hours. 'YYYY-MM-DDTHH:MM' or 'YYYY-MM-DDTHH:MM:SS' or 'YYYY-MM-DDTHH:MM:SSZ' or 'YYYY-MM-DD HH:MM:SS' or 'YYYY-MM-DD'
+$start_time = '2026-12-03T08:12'; // string | default is date and time of request minus 12 hours. 'YYYY-MM-DDTHH:MM' or 'YYYY-MM-DDTHH:MM:SS' or 'YYYY-MM-DDTHH:MM:SSZ' or 'YYYY-MM-DD HH:MM:SS' or 'YYYY-MM-DD'
+$stop_time = '2026-12-10T08:12'; // string | default is date and time of request minus 12 hours. 'YYYY-MM-DDTHH:MM' or 'YYYY-MM-DDTHH:MM:SS' or 'YYYY-MM-DDTHH:MM:SSZ' or 'YYYY-MM-DD HH:MM:SS' or 'YYYY-MM-DD'
 $include_sensors = array('include_sensors_example'); // string[] | sensors to include, default is all sensors
 $no_filter = false; // bool | Include all values when true; when false excludes value -999 (missing value), default = false
 $show_all_sensors = false; // bool | Show sensors that were set as hidden in the database, default=false.
@@ -197,8 +198,8 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **station_code** | **string**| Station code used in query. See IOC codes in https://www.ioc-sealevelmonitoring.org/ssc/ | [default to &#39;acaj&#39;] |
-| **start_time** | **string**| default is date and time of request minus 12 hours. &#39;YYYY-MM-DDTHH:MM&#39; or &#39;YYYY-MM-DDTHH:MM:SS&#39; or &#39;YYYY-MM-DDTHH:MM:SSZ&#39; or &#39;YYYY-MM-DD HH:MM:SS&#39; or &#39;YYYY-MM-DD&#39; | [optional] [default to &#39;2026-11-25T13:18&#39;] |
-| **stop_time** | **string**| default is date and time of request minus 12 hours. &#39;YYYY-MM-DDTHH:MM&#39; or &#39;YYYY-MM-DDTHH:MM:SS&#39; or &#39;YYYY-MM-DDTHH:MM:SSZ&#39; or &#39;YYYY-MM-DD HH:MM:SS&#39; or &#39;YYYY-MM-DD&#39; | [optional] [default to &#39;2026-12-02T13:18&#39;] |
+| **start_time** | **string**| default is date and time of request minus 12 hours. &#39;YYYY-MM-DDTHH:MM&#39; or &#39;YYYY-MM-DDTHH:MM:SS&#39; or &#39;YYYY-MM-DDTHH:MM:SSZ&#39; or &#39;YYYY-MM-DD HH:MM:SS&#39; or &#39;YYYY-MM-DD&#39; | [optional] [default to &#39;2026-12-03T08:12&#39;] |
+| **stop_time** | **string**| default is date and time of request minus 12 hours. &#39;YYYY-MM-DDTHH:MM&#39; or &#39;YYYY-MM-DDTHH:MM:SS&#39; or &#39;YYYY-MM-DDTHH:MM:SSZ&#39; or &#39;YYYY-MM-DD HH:MM:SS&#39; or &#39;YYYY-MM-DD&#39; | [optional] [default to &#39;2026-12-10T08:12&#39;] |
 | **include_sensors** | [**string[]**](../Model/string.md)| sensors to include, default is all sensors | [optional] |
 | **no_filter** | **bool**| Include all values when true; when false excludes value -999 (missing value), default &#x3D; false | [optional] [default to false] |
 | **show_all_sensors** | **bool**| Show sensors that were set as hidden in the database, default&#x3D;false. | [optional] [default to false] |
@@ -549,6 +550,70 @@ try {
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`, `application/xml`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `postStationData()`
+
+```php
+postStationData($filename, $datapack): string
+```
+
+Post data for a station.
+
+Accepts URL-encoded telemetry posted by sea-level monitoring stations.    Authentication: every station sends its individual API key in the  X-API-Key header. Keys are bound to a single station (DCP_ID) and are  issued by the IOC sea-level monitoring team on request via  info@ioc-sealevelmonitoring.org. Any request with a missing, unknown,  or revoked key is rejected with 401. The key determines which station  the data is credited to, so datapacks must match the key's station.    Valid payloads are appended to the raw per-station log, parsed and  inserted into per-gauge sensor tables (CREX-containing messages are  routed through the WMO parser), and forwarded to the GTS via FTP.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: ApiKeyAuth
+$config = SLSMF\Client\Configuration::getDefaultConfiguration()->setApiKey('X-API-KEY', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = SLSMF\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-API-KEY', 'Bearer');
+
+
+$apiInstance = new SLSMF\Client\Api\StationApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$filename = 'filename_example'; // string | Station ID followed by transmission timestamp (YYYYMMDDHHmmss); also used as the raw log file name
+$datapack = 'datapack_example'; // string | CRLF-delimited telemetry block: \\\"ID:&lt;DCP_ID&gt; DT:&lt;Y m d H i[s]&gt;\\\" header, then \\\":&lt;CHANNEL&gt; /&lt;rate&gt; &lt;sample&gt; ...\\\" lines. Must match the station bound to the API key.
+
+try {
+    $result = $apiInstance->postStationData($filename, $datapack);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling StationApi->postStationData: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **filename** | **string**| Station ID followed by transmission timestamp (YYYYMMDDHHmmss); also used as the raw log file name | |
+| **datapack** | **string**| CRLF-delimited telemetry block: \\\&quot;ID:&amp;lt;DCP_ID&amp;gt; DT:&amp;lt;Y m d H i[s]&amp;gt;\\\&quot; header, then \\\&quot;:&amp;lt;CHANNEL&amp;gt; /&amp;lt;rate&amp;gt; &amp;lt;sample&amp;gt; ...\\\&quot; lines. Must match the station bound to the API key. | |
+
+### Return type
+
+**string**
+
+### Authorization
+
+[ApiKeyAuth](../../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/x-www-form-urlencoded`
+- **Accept**: `text/plain`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
