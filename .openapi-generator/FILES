@@ -7,7 +7,6 @@ docs/Api/AdminApi.md
 docs/Api/CatalogApi.md
 docs/Api/OperatorApi.md
 docs/Api/ResearchApi.md
-docs/Api/SensorApi.md
 docs/Api/StationApi.md
 docs/Model/CatalogEntry.md
 docs/Model/CatalogEntryGlossIdInner.md
@@ -55,7 +54,6 @@ lib/Api/AdminApi.php
 lib/Api/CatalogApi.php
 lib/Api/OperatorApi.php
 lib/Api/ResearchApi.php
-lib/Api/SensorApi.php
 lib/Api/StationApi.php
 lib/ApiException.php
 lib/Configuration.php
