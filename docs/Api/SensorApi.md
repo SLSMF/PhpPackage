@@ -12,7 +12,7 @@ All URIs are relative to http://devapi.ioc-sealevelmonitoring.org/beta, except i
 ## `getSensors()`
 
 ```php
-getSensors($showall, $limit): \SLSMF\Client\Model\SensorsJsonInner[]
+getSensors($showall, $limit): \SLSMF\Client\Model\SensorsJson
 ```
 
 Retrieve list of sensors.
@@ -56,7 +56,7 @@ try {
 
 ### Return type
 
-[**\SLSMF\Client\Model\SensorsJsonInner[]**](../Model/SensorsJsonInner.md)
+[**\SLSMF\Client\Model\SensorsJson**](../Model/SensorsJson.md)
 
 ### Authorization
 
